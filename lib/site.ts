@@ -1,5 +1,6 @@
 // RadarSeq views/content — ported 1:1 from approved HTML design; same markup, classes, graphs, photos.
 // @ts-nocheck
+function assetPath(path){return (process.env.NEXT_PUBLIC_BASE_PATH||"")+path}
 export function initRadarSeqSite(){
 
 
@@ -16,22 +17,22 @@ var ICONS={
  brain:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 4a3 3 0 0 0-3 3c-1.7.5-3 2-3 4a4.5 4.5 0 0 0 2 3.8V17a3 3 0 0 0 3 3h1V4H9zM15 4a3 3 0 0 1 3 3c1.7.5 3 2 3 4a4.5 4.5 0 0 1-2 3.8V17a3 3 0 0 1-3 3h-1V4h1z"/></svg>'
 };
 var SOLUTIONS=[
- {id:"churn",title:"Customer Churn & Retention",outcome:"Keep more customers, spend retention budget where it works.",status:"done",statusLabel:"Research-validated",img:"/images/original/img-9b7df36186.jpg",alt:"Customer service adviser speaking with a customer",
+ {id:"churn",title:"Customer Churn & Retention",outcome:"Keep more customers, spend retention budget where it works.",status:"done",statusLabel:"Research-validated",img:assetPath("/images/original/img-9b7df36186.jpg"),alt:"Customer service adviser speaking with a customer",
   short:"Spot customers who are about to leave — weeks before they do — and act while there is still time to keep them.",
   problem:"By the time a customer closes an account or stops using your service, it is usually too late. Traditional reports tell you who left last month; they do not warn you who is drifting away right now. Replacing a lost customer costs far more than keeping one.",
   how:"RadarSeq reads the sequence of each customer's activity over time — logins, transactions, support contact, product use — and learns the patterns that come before churn. Every customer gets a live risk score, the reasons behind it, and a suggested next action for your team.",
   benefits:["Early warning list: who needs attention this week, ranked by risk and value","Clear reasons for every score, so staff know what to say and offer","Risk tracked over time, so you can see whether an intervention worked","Focus retention spend on the customers most likely to respond"],demo:true},
- {id:"loan",title:"Loan Risk Management",outcome:"Support borrowers earlier and protect your loan book.",status:"live",statusLabel:"In implementation",img:"/images/original/img-53d8bcda3c.jpg",alt:"Hand holding a model house with a key",
+ {id:"loan",title:"Loan Risk Management",outcome:"Support borrowers earlier and protect your loan book.",status:"live",statusLabel:"In implementation",img:assetPath("/images/original/img-53d8bcda3c.jpg"),alt:"Hand holding a model house with a key",
   short:"Watch loan risk change over time, not just on the day the loan was approved.",
   problem:"A borrower who was low-risk at approval can become high-risk months later — income changes, missed payments elsewhere, rising balances. Static credit checks miss this drift until arrears appear.",
   how:"RadarSeq follows each borrower's behaviour as a timeline and flags gradual changes in risk, so lenders can offer support early — a payment plan, a check-in call — before a missed payment becomes a default. This module is being added gradually as the project progresses.",
   benefits:["Continuous risk monitoring between formal reviews","Gradual-change alerts, not just sudden default warnings","Earlier, kinder interventions that protect both borrower and lender","Portfolio view: where risk is concentrating across your book"]},
- {id:"fraud",title:"Fraud & AML Monitoring",outcome:"Catch build-up patterns with fewer false alarms.",status:"future",statusLabel:"Active research",img:"/images/original/img-ceeebd0ce1.jpg",alt:"Glowing digital padlock over a network",
+ {id:"fraud",title:"Fraud & AML Monitoring",outcome:"Catch build-up patterns with fewer false alarms.",status:"future",statusLabel:"Active research",img:assetPath("/images/original/img-ceeebd0ce1.jpg"),alt:"Glowing digital padlock over a network",
   short:"Detect suspicious patterns as they build, with fewer false alarms for your compliance team.",
   problem:"Fraud and money-laundering rarely happen in a single transaction. They build up as a sequence of small, unusual steps. Rule-based systems either miss the pattern or flood analysts with false alerts.",
   how:"RadarSeq models normal behaviour over time for each account and highlights sequences that break the pattern, explaining which steps triggered the alert so investigators can act fast and evidence their decisions.",
   benefits:["Sequence-aware detection that catches build-up patterns","Explainable alerts that support AML casework and audits","Fewer false positives, so analysts focus on real risk","Real-time monitoring across accounts and channels"]},
- {id:"property",title:"Property & Collateral Risk",outcome:"Know when collateral cover is thinning, before it matters.",status:"future",statusLabel:"Active research",img:"/images/original/img-dc37ec9b25.jpg",alt:"Modern residential apartment buildings",
+ {id:"property",title:"Property & Collateral Risk",outcome:"Know when collateral cover is thinning, before it matters.",status:"future",statusLabel:"Active research",img:assetPath("/images/original/img-dc37ec9b25.jpg"),alt:"Modern residential apartment buildings",
   short:"Keep an eye on the changing value and risk of property held as collateral.",
   problem:"Property values move with local markets, interest rates and neighbourhood change. A valuation from two years ago may no longer reflect what collateral is worth today, leaving lenders exposed without knowing it.",
   how:"RadarSeq will track property and area signals over time to estimate how collateral risk is moving between formal valuations, flagging portfolios where cover is thinning. This is an active research area: tenant behaviour, income and market conditions connected over time.",
@@ -240,7 +241,7 @@ function initCalc(){
 }
 var VIEWS={};
 VIEWS.home=function(){
- return '<section class="hero"><img class="hero-bg" src="/images/original/img-7b7fc9dea6.jpg" fetchpriority="high" decoding="async" alt="London skyline at dusk with The Shard and the River Thames">'+
+ return '<section class="hero"><img class="hero-bg" src="'+assetPath("/images/original/img-7b7fc9dea6.jpg")+'" fetchpriority="high" decoding="async" alt="London skyline at dusk with The Shard and the River Thames">'+
  '<div class="wrap hero-in"><div><p class="kicker">Temporal Risk Intelligence</p>'+
  '<h1>Transform Risk into Opportunity</h1>'+
  '<p class="lede">RadarSeq combines cutting-edge AI with deep financial insight to help you predict, prevent and manage risk across your business.</p>'+
@@ -356,19 +357,19 @@ VIEWS.technology=function(){
   '<article class="card plain-card"><p class="kicker" style="color:var(--teal)">RadarSeq++ · State-space</p><h3>Direct feature sequences</h3><p>Aligned tabular feature sequences processed directly with Mamba/state-space modelling, sliding-window attention and SwiGLU — long-horizon churn prediction from up to 275 active days.</p></article></div>');
 };
 var TEAM=[
- ["Dr Fahimeh Jafari","FJ","Research Lead","Leads the RadarSeq research programme — temporal modelling, explainable AI and practical decision workflows. Co-author across the RadarSeq paper family.","/images/original/img-0bec8de5a6.jpg"],
- ["Sina Najafi","SN","Research Contributor","First author of the original RadarSeq paper and co-author of RadarSeq++ and RadarSeq-LLM; coordinates project next steps, including loan risk.","/images/original/img-05b663bada.jpg"],
- ["Soham Patel","SP","Research Contributor","First author of RadarSeq-LLM, the Best Paper (Intelligent Systems) at IJCACI 2026, on explainable LLM-augmented temporal modelling.","/images/original/img-735e2afba7.jpg"],
+ ["Dr Fahimeh Jafari","FJ","Research Lead","Leads the RadarSeq research programme — temporal modelling, explainable AI and practical decision workflows. Co-author across the RadarSeq paper family.",assetPath("/images/original/img-0bec8de5a6.jpg")],
+ ["Sina Najafi","SN","Research Contributor","First author of the original RadarSeq paper and co-author of RadarSeq++ and RadarSeq-LLM; coordinates project next steps, including loan risk.",assetPath("/images/original/img-05b663bada.jpg")],
+ ["Soham Patel","SP","Research Contributor","First author of RadarSeq-LLM, the Best Paper (Intelligent Systems) at IJCACI 2026, on explainable LLM-augmented temporal modelling.",assetPath("/images/original/img-735e2afba7.jpg")],
  ["Sayem Mia","SM","Research Contributor","First author of the RadarSeq++ manuscript: hybrid state-space and attention architecture for long-horizon churn prediction.",""],
  ["M. Hadi Sepanj","MH","Research Contributor","Co-author of the original RadarSeq temporal vision framework for churn prediction via radar chart sequences.",""],
- ["Shirisha","S","Team Member","Member of the RadarSeq team.","/images/original/img-16bb60c1d3.jpg"],
- ["Abhinandan Dyavathi","AD","Website & Front-End Development","Builds the RadarSeq website and interactive demonstrations that bring the research to industry audiences.","/images/original/img-7b73a1b1f5.jpg"]
+ ["Shirisha","S","Team Member","Member of the RadarSeq team.",assetPath("/images/original/img-16bb60c1d3.jpg")],
+ ["Abhinandan Dyavathi","AD","Website & Front-End Development","Builds the RadarSeq website and interactive demonstrations that bring the research to industry audiences.",assetPath("/images/original/img-7b73a1b1f5.jpg")]
 ];
 function eventGalleryHTML(){
  return '<div class="gallery">'+
- '<figure class="g-poster"><img src="/images/original/img-089781713d.jpg" alt="RadarSeq team members standing either side of the RadarSeq research poster, Temporal AI for Early Risk Detection and Explainable Decision Support" loading="lazy" decoding="async"><figcaption><b>RadarSeq research poster</b><span>Presenting “Temporal AI for Early Risk Detection and Explainable Decision Support” at the showcase.</span></figcaption></figure>'+
- '<figure><img src="/images/original/img-9b48600f58.jpg" alt="RadarSeq team members and collaborators seated around a round table during an event discussion, with research posters behind them" loading="lazy" decoding="async"><figcaption><b>Team discussion</b><span>The RadarSeq team and collaborators around the table during the event.</span></figcaption></figure>'+
- '<figure><img src="/images/original/img-8131e59f92.jpg" alt="Conference hall filled with round tables during a showcase session, with presentation screens at the front" loading="lazy" decoding="async"><figcaption><b>Showcase sessions</b><span>Talks and round-table sessions with the UK fintech research and industry community.</span></figcaption></figure>'+
+ '<figure class="g-poster"><img src="'+assetPath("/images/original/img-089781713d.jpg")+'" alt="RadarSeq team members standing either side of the RadarSeq research poster, Temporal AI for Early Risk Detection and Explainable Decision Support" loading="lazy" decoding="async"><figcaption><b>RadarSeq research poster</b><span>Presenting “Temporal AI for Early Risk Detection and Explainable Decision Support” at the showcase.</span></figcaption></figure>'+
+ '<figure><img src="'+assetPath("/images/original/img-9b48600f58.jpg")+'" alt="RadarSeq team members and collaborators seated around a round table during an event discussion, with research posters behind them" loading="lazy" decoding="async"><figcaption><b>Team discussion</b><span>The RadarSeq team and collaborators around the table during the event.</span></figcaption></figure>'+
+ '<figure><img src="'+assetPath("/images/original/img-8131e59f92.jpg")+'" alt="Conference hall filled with round tables during a showcase session, with presentation screens at the front" loading="lazy" decoding="async"><figcaption><b>Showcase sessions</b><span>Talks and round-table sessions with the UK fintech research and industry community.</span></figcaption></figure>'+
  '</div>';
 }
 VIEWS.team=function(){

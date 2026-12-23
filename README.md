@@ -15,8 +15,8 @@ Open http://localhost:3000
 ```bash
 npm run build
 ```
-Output is in `out/` — upload that folder's contents to GitHub Pages, or push this
-project to GitHub and deploy with your usual workflow.
+Output is in `out/`. Pushing to `main` automatically builds and deploys the site
+to GitHub Pages at https://dyavathiabhinandan.github.io/radarseqfinal/.
 
 ## Structure
 - `app/page.tsx` — React page (header, nav, logo, search, footer — same as before)
